@@ -1,0 +1,13 @@
+# Render Blueprint for the Nexa selling bot.
+# Secrets are set in the Render dashboard, NEVER in this file or the repo.
+# No database is declared here — this bot will use the shared nexa-db
+# PostgreSQL (created for the checker pilot) once the SQLite → Postgres
+# migration lands. Do not create a second Postgres for it.
+
+services:
+  - type: worker
+    name: nexa-selling
+    env: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py

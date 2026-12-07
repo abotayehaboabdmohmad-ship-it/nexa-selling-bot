@@ -1,0 +1,32 @@
+# Nexa Selling Bot — merged requirements (nexa shop base + our account features).
+# python-telegram-bot 22.x is REQUIRED — Bot API 9.4 added `style`
+# (primary/success/danger button colors) and `icon_custom_emoji_id`
+# (premium custom emoji on buttons) to InlineKeyboardButton.
+python-telegram-bot>=22,<23
+python-dotenv>=1.0
+httpx>=0.28
+aiohttp>=3.9
+# segno renders the nexa shop's wallet top-up QR codes.
+segno>=1.5
+# qrcode + Pillow render the per-order crypto payment QR codes
+# (payments.py) — BIP-21 / EIP-681 / Solana Pay URIs.
+qrcode[pil]>=8
+Pillow>=11
+# opencv-python-headless is TEST-ONLY: tests/test_payments_nexa.py
+# decodes the generated QR PNGs back to their URIs with
+# cv2.QRCodeDetector. The bot itself never needs it.
+opencv-python-headless>=4.8
+# Telethon + opentele run the Telegram factory (account login, tdata
+# load/verify, capture, OTP read, logout). python-socks + PySocks are
+# needed for Telethon's proxy support (factory telegram_proxy()).
+telethon>=1.35
+opentele>=1.1,<2
+python-socks==3.2.2
+PySocks>=1.7
+# Playwright drives the real browser for Render / iLovePDF verification
+# and transfers (last-resort fallback; requests-first). The browser
+# binary is installed separately:
+#   python -m playwright install chromium
+# (On the sandbox VM use the sandboxed Chromium via executablePath
+# /opt/hatch/bin/hatch-chromium-sandbox instead.)
+playwright>=1.49
